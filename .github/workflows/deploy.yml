@@ -58,14 +58,14 @@ jobs:
           git fetch --quiet origin master
           git merge-base --is-ancestor "$GITHUB_SHA" origin/master
 
-      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+      - uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2.14.1
         with:
           r-version: renv
           use-public-rspm: true
 
       # rsconnect reads the packages of the app from renv.lock and from the project
       # library: restore it, the same way as the CI
-      - uses: r-lib/actions/setup-renv@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+      - uses: r-lib/actions/setup-renv@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2.14.1
 
       # rsconnect itself is not a package of the app: it is not in renv.lock
       - name: Install rsconnect
